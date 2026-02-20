@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            background-color: pink;
+            display: flex;
+            height: 100vh;
+        }
+        
+        h1{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container{
+            display: flex;
+            width: 100%;
+        }
+        .formulario{
+            width: 40%;
+            padding: 30px;
+            background-color: rgb(251, 171, 227);
+            color: white;
+        }
+        .formulario input,
+        .formulario select,
+        .formulario button{
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: none;
+            font-size: 14px;
+        } .formulario button{
+            background-color: rgb(255, 192, 234);
+        } painel{
+            width: 60%;
+            padding: 30px;
+            background-color: aliceblue;
+        } painel h2{
+            margin-bottom: 20px;
+        }  
+        .resultado{
+            color: aliceblue;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+        } 
+        .painel{
+            color: aliceblue;
+            padding-top: 3%;
+            padding-left: 17%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="formulario">
+    <h1> Sistema de meritocracia e Reajuste salarial</h1>
+
+        <p>Selecione seu cargo : </p>
+        <select id="cargo">
+        <option value="Aprendiz"> Aprendiz</option>
+        <option value="Analista de TI"> Analista de TI</option>
+        <option value="Gerente de TI"> Gerente de TI</option>
+         <option value="Diretor de TI"> Diretor de TI</option>
+        <br><br>
+</select>
+<br> 
+     <input type="number" id="salario" placeholder="Digite seu salario:"> <br> 
+     <input type="number" id="falta" placeholder="Digite suas faltas:"> <br> 
+     <input type="number" id="atraso" placeholder="Digite seus atrasos:"> <br>
+     <button onclick="enviar()"> Enviar </button>
+     </div>
+     <div class="painel">
+        <h2>Painel de avaliação</h2>
+     </div>
+    
+
+     <br><br><br>
+     <div class="resultado" id="resultado"></div>
+     </div>
+     <script>
+        function enviar(){
+            let cargo = (document.getElementById("cargo").value);
+            let salario = Number(document.getElementById("salario").value);
+            let falta = Number(document.getElementById("falta").value);
+            let atraso = Number(document.getElementById("atraso").value);
+
+            let percentual = 0;
+
+            if (cargo == "Aprendiz"){
+                percentual = 0;
+            } else if (cargo == "Analista de TI"){
+                percentual =10;
+            } else if (cargo == "Gerente de TI"){
+                percentual =15;
+            }else if (cargo == "Diretor de TI"){
+                percentual = 20;
+            }
+             if (falta == 0 && atraso == 0){
+                let aumento = salario * (percentual / 100);
+                let novosalario = salario + aumento;
+
+                document.getElementById("resultado").innerText = ` 
+                Cargo : ${cargo}
+                Faltas: ${falta}
+                Atraso: ${atraso}
+
+                percentual de reajuste: ${percentual}%
+
+                valor do aumento : R$ ${aumento.toFixed(2)}
+                novo salario : R$ ${novosalario.toFixed(2)}
+                APROVADO
+             `; } else {
+                alert("Procure o RH, é necessario ter 0 faltas e 0 atrasos!");
+
+             }
+              
+        }
+     </script>
+</body>
+</html>
